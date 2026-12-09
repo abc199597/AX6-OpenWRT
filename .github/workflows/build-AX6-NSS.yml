@@ -14,6 +14,8 @@ env:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write
 
     steps:
     - name: Check machine configuration
@@ -158,6 +160,7 @@ jobs:
         mkdir upload
         cp openwrt/bin/targets/*/*/*.ubi upload/
         cp openwrt/bin/targets/*/*/*.bin upload/
+        find openwrt/bin/packages -name '*usteer*' -exec cp {} upload/ \; || true
         
     - name: Get Current Date
       run: echo "CURRENT_DATE=$(date '+%Y%m%d%H%M%S')" >> $GITHUB_ENV
